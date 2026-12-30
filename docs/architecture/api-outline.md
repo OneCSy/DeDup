@@ -1,6 +1,6 @@
 # Photo Manager: API Outline
 
-Status: **draft, awaiting approval**. Builds on `use-cases.md`.
+Status: **approved**. Builds on `use-cases.md`.
 
 JSON over HTTP under `/api`, bound to 127.0.0.1. No endpoint writes to a source.
 
@@ -21,6 +21,7 @@ JSON over HTTP under `/api`, bound to 127.0.0.1. No endpoint writes to a source.
 | POST `/detections/visual` | DetectVisualDuplicates (`algorithm`, `max_distance`) | 200 |
 | GET `/groups` | ListDuplicateGroups (filters, `page`) | 200 |
 | GET `/groups/{id}` | GetDuplicateGroup | 200 |
+| GET `/files/{id}/preview` | GetPhotoPreview | 200, image |
 | POST `/groups/{id}/decisions` | RecordReviewDecision (`verdict`, `preferred_file_id`) | 201 |
 | POST `/rejections/revoke` | RevokeRejection (`photo_a_id`, `photo_b_id`) | 200 |
 
@@ -34,7 +35,7 @@ Body: `{"code": "...", "message": "..."}`.
 |---|---|
 | 404 | Unknown id |
 | 409 | State conflict: open scan exists, source unavailable or mismatched, overlapping root |
-| 422 | Invalid input, including an unreadable path |
+| 422 | Invalid input, including an unreadable path or a photo that cannot be decoded |
 
 ## Local safety
 
@@ -43,5 +44,4 @@ Body: `{"code": "...", "message": "..."}`.
 
 ## Not yet covered
 
-- Showing photos during review needs a preview use case. It would take a file id, never a path, and only read.
 - Running detection is synchronous here. If it proves slow on real data, it becomes a background job.

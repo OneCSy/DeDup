@@ -26,8 +26,6 @@ One user. No use case writes to a source.
 
 RunScan marks unseen files `missing` only when it finishes (`completed` or `completed_with_errors`) with the source verified, and never under unreadable folders.
 
-**Pending:** PauseScan is added only if pausing is in the MVP.
-
 ## Duplicates and review
 
 | Use case | Input | Result | Rules and failures |
@@ -36,11 +34,12 @@ RunScan marks unseen files `missing` only when it finishes (`completed` or `comp
 | DetectVisualDuplicates | algorithm, maximum distance | Visual groups | Suggestions only. Respects rejected pairs |
 | ListDuplicateGroups | filters, page | Groups with potential savings | |
 | GetDuplicateGroup | group | Files, evidence, availability, latest decision | |
-| RecordReviewDecision | group, verdict, preferred file? | Appended decision | Preferred file must be a member. Never changes a file |
+| RecordReviewDecision | group, verdict, preferred file? | Appended decision | Preferred file must be a member. Never changes a source file. Removes the group's temporary previews |
+| GetPhotoPreview | file | Image the browser can show | Converted when requested, only reads the source. Fails if the source is unavailable or the file cannot be decoded |
 | RevokeRejection | pair of photos | Pair can be suggested again | Keeps the history |
 
 `not_duplicate` applies to visual groups only, because files in an exact group have identical bytes.
 
 ## Not in the MVP
 
-Deleting or moving files, removing a source, videos (later) and cloud storage.
+Deleting or moving files, removing a source, videos (later), pausing a scan and cloud storage.

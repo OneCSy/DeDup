@@ -45,5 +45,5 @@ See `docs/architecture/domain-and-database-design.md` (approved). Don't build th
 
 ## 8. Open questions
 1. Is one Photo per distinct content acceptable?
-2. Is pausing a scan in the MVP?
-3. `README.md` calls the project DeDupe and mentions cloud storage, quality comparison and reclaiming space. Which of these apply? Reclaiming space by deleting files would conflict with section 4.
+
+Not in the MVP: pausing a scan, cloud storage and deleting files.
