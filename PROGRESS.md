@@ -14,7 +14,7 @@ Milestones 0 (design) and 1 (folders, health check) complete. No scanner yet.
 - Drafted `docs/architecture/safety-considerations.md`. **Approved by the user.**
 - Decided previews: `docs/decisions/0002-temporary-previews.md`.
 - Decided formats: `docs/decisions/0001-supported-formats.md`.
-- Milestone 1: `backend/` and `frontend/`, `GET /api/health` (`docs/decisions/0003-project-layout.md`). Tested on Python 3.12 and Node 22, not yet on this machine.
+- Milestone 1: `backend/` and `frontend/`, `GET /api/health` (`docs/decisions/0003-project-layout.md`). Tested on Python 3.12 and Node 22; the user confirmed the page shows the back end running on this machine.
 
 ## Run
 - Back end, first time: `cd backend && python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'`
@@ -45,5 +45,4 @@ Read-only mounting not yet verified. Check:
 1. Is one Photo per distinct content acceptable?
 
 ## Next
-1. Run Milestone 1 on this machine.
-2. Define Milestone 2.
+1. Define Milestone 2.
