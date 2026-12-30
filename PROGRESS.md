@@ -2,7 +2,7 @@
 Last updated: 2026-12-30
 
 ## Status
-Milestones 0 (design) and 1 (folders, health check) complete. Milestone 2 (sources) proposed, awaiting approval. No scanner yet.
+Milestones 0 (design) and 1 (folders, health check) complete. Milestone 2 (sources) approved, not started. No scanner yet.
 
 ## Done
 - Read the project specification.
@@ -16,6 +16,8 @@ Milestones 0 (design) and 1 (folders, health check) complete. Milestone 2 (sourc
 - Decided formats: `docs/decisions/0001-supported-formats.md`.
 - Milestone 1: `backend/` and `frontend/`, `GET /api/health` (`docs/decisions/0003-project-layout.md`). Tested on Python 3.12 and Node 22; the user confirmed the page shows the back end running on this machine.
 - Defined Milestone 2 (specification, section 7). Documents only; nothing was run.
+- **Milestone 2 approved by the user**, with decisions 0004 to 0006.
+- Changed decision 0006 at the user's request: the database lives in `database/` next to the repo.
 
 ## Run
 - Back end, first time: `cd backend && python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'`
@@ -36,16 +38,15 @@ Read-only mounting not yet verified. Check:
 `findmnt -no TARGET,OPTIONS <mount>` (options should start with `ro`).
 
 ## Waiting on
-1. Approval of Milestone 2.
-2. Review of the reconstructed specification.
-3. Which drives the app will use.
-4. Read-only check output for those drives (before scanning real photos).
-5. File type counts:
+1. Review of the reconstructed specification.
+2. Which drives the app will use.
+3. Read-only check output for those drives (before scanning real photos).
+4. File type counts:
    `find /run/media/vamsi-sai/Expansion /mnt/adata-ro -type f 2>/dev/null | sed -n 's/.*\.\([^./]*\)$/\1/p' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -30`
 
 ## Open design questions
 1. Is one Photo per distinct content acceptable?
-2. Milestone 2: source types, volumes without a UUID and database location (specification, section 7).
 
 ## Next
-1. After approval, Milestone 2 task 1: domain and use cases for sources.
+1. Milestone 2 task 1: domain and use cases for sources. Include the confirmation input from decision 0005 and add it to `docs/architecture/use-cases.md`.
+2. In task 3, add the same input to `docs/architecture/api-outline.md`.

@@ -41,7 +41,7 @@ See `docs/architecture/domain-and-database-design.md` (approved). Don't build th
 ## 7. Milestones
 - **0, design:** domain and database design, use cases, API outline, decision records, safety considerations (done).
 - **1:** project folders and a first health check (done).
-- **2, sources:** register sources, list them and check their availability (proposed, below).
+docs: approve Milestone 2 and record source decisions- **2, sources:** register sources, list them and check their availability (approved, below).
 - **Later milestones:** not yet defined here.
 
 ### Milestone 2: sources
@@ -67,10 +67,10 @@ See `docs/architecture/domain-and-database-design.md` (approved). Don't build th
 
 Tests use temporary folders and simulated volumes, so the choice of drives does not block this milestone.
 
-**To settle before the task that needs it**
-- Task 1: the source types. Proposed: `external_drive` and `google_takeout`.
-- Task 1: what happens when a volume has no UUID. Proposed: accept it only after the user confirms, and label it as identified by path alone.
-- Task 2: where the database lives. Proposed: `~/.local/share/photo-manager/`.
+**Decided**
+- Source types: `docs/decisions/0004-source-types.md`.
+- Volumes without a UUID: `docs/decisions/0005-volumes-without-uuid.md`.
+- Database location: `docs/decisions/0006-database-location.md`.
 
 ## 8. Open questions
 1. Is one Photo per distinct content acceptable?
