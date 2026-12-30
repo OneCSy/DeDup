@@ -1,6 +1,6 @@
 # Photo Manager: Safety Considerations
 
-Status: **draft, awaiting approval**. Builds on the design, use cases and API outline.
+Status: **approved**. Builds on the design, use cases and API outline.
 
 | Risk | Safeguard | How it is checked |
 |---|---|---|

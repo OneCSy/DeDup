@@ -2,7 +2,7 @@
 Last updated: 2026-12-30
 
 ## Status
-Milestone 0 (design). No application code yet.
+Milestone 0 (design) complete. No application code yet.
 
 ## Done
 - Read the project specification.
@@ -11,7 +11,7 @@ Milestone 0 (design). No application code yet.
 - Added `photo_manager_project_instructions.md` (a reconstruction, needs user review).
 - Drafted `docs/architecture/use-cases.md`. **Approved by the user.**
 - Drafted `docs/architecture/api-outline.md`. **Approved by the user.**
-- Drafted `docs/architecture/safety-considerations.md` (awaiting approval).
+- Drafted `docs/architecture/safety-considerations.md`. **Approved by the user.**
 - Decided previews: `docs/decisions/0002-temporary-previews.md`.
 - Decided formats: `docs/decisions/0001-supported-formats.md`.
 
@@ -30,8 +30,8 @@ Read-only mounting not yet verified. Check:
 
 ## Waiting on
 1. Review of the reconstructed specification.
-2. Approval of the safety considerations.
-3. Read-only check output for both drives.
+2. Which drives the app will use.
+3. Read-only check output for those drives (before scanning real photos).
 4. File type counts:
    `find /run/media/vamsi-sai/Expansion /mnt/adata-ro -type f 2>/dev/null | sed -n 's/.*\.\([^./]*\)$/\1/p' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -30`
 
@@ -39,5 +39,4 @@ Read-only mounting not yet verified. Check:
 1. Is one Photo per distinct content acceptable?
 
 ## Next
-1. Approve the safety considerations to close Milestone 0.
-2. Milestone 1: project folders and a first health check.
+1. Milestone 1: project folders and a first health check.
