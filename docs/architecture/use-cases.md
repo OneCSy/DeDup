@@ -8,9 +8,9 @@ One user. No use case writes to a source.
 
 | Use case | Input | Result | Rules and failures |
 |---|---|---|---|
-| RegisterSource | name, type, root path | New PhotoSource | Reject a missing or unreadable path, and a root overlapping another source |
+| RegisterSource | name, type, root path, confirm path only (default no) | New PhotoSource | Reject a blank name, a relative, missing or unreadable path, and a root overlapping another source, the database folder or the preview folder. A volume with no UUID needs the confirmation |
 | ListSources | none | Sources with availability | |
-| CheckSourceAvailability | source | `available`, `unavailable` or `identity_mismatch` | Updates `root_path` if the same volume is found at a new mount. Changes no file states |
+| CheckSourceAvailability | source | `available`, `unavailable` or `identity_mismatch` | Updates `root_path` if the same volume is found at a new mount. An empty folder of another volume counts as `unavailable`. Changes no file states |
 
 ## Scanning
 

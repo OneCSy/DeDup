@@ -2,22 +2,13 @@
 Last updated: 2026-12-30
 
 ## Status
-Milestones 0 (design) and 1 (folders, health check) complete. Milestone 2 (sources) approved, not started. No scanner yet.
+Milestones 0 (design) and 1 (folders, health check) complete. Milestone 2 (sources): task 1 of 4 done. No scanner yet.
 
 ## Done
-- Read the project specification.
-- Drafted `docs/architecture/domain-and-database-design.md`. **Approved by the user.**
-- Updated `CLAUDE.md` with the repository and context cycle rules.
-- Added `photo_manager_project_instructions.md` (a reconstruction, needs user review).
-- Drafted `docs/architecture/use-cases.md`. **Approved by the user.**
-- Drafted `docs/architecture/api-outline.md`. **Approved by the user.**
-- Drafted `docs/architecture/safety-considerations.md`. **Approved by the user.**
-- Decided previews: `docs/decisions/0002-temporary-previews.md`.
-- Decided formats: `docs/decisions/0001-supported-formats.md`.
-- Milestone 1: `backend/` and `frontend/`, `GET /api/health` (`docs/decisions/0003-project-layout.md`). Tested on Python 3.12 and Node 22; the user confirmed the page shows the back end running on this machine.
-- Defined Milestone 2 (specification, section 7). Documents only; nothing was run.
-- **Milestone 2 approved by the user**, with decisions 0004 to 0006.
-- Changed decision 0006 at the user's request: the database lives in `database/` next to the repo.
+- Milestone 0: specification (a reconstruction, needs user review), design, use cases, API outline and safety considerations. Design documents approved.
+- Milestone 1: `backend/` and `frontend/`, `GET /api/health`. Tested on Python 3.12 and Node 22; the user confirmed the page works on this machine.
+- Milestone 2 approved, with decisions 0004 to 0006.
+- Milestone 2 task 1: `PhotoSource`, `VolumeIdentity`, ports, `RegisterSource`, `ListSources`, `CheckSourceAvailability`. 20 tests with in-memory fakes pass on Python 3.12; not yet run on 3.14.
 
 ## Run
 - Back end, first time: `cd backend && python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'`
@@ -43,10 +34,12 @@ Read-only mounting not yet verified. Check:
 3. Read-only check output for those drives (before scanning real photos).
 4. File type counts:
    `find /run/media/vamsi-sai/Expansion /mnt/adata-ro -type f 2>/dev/null | sed -n 's/.*\.\([^./]*\)$/\1/p' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -30`
+5. Approval of decision 0007.
 
 ## Open design questions
 1. Is one Photo per distinct content acceptable?
+2. Path overlap is checked against a source's last known path, even while it is disconnected. A different drive mounted at that same path cannot be registered. Keep this?
 
 ## Next
-1. Milestone 2 task 1: domain and use cases for sources. Include the confirmation input from decision 0005 and add it to `docs/architecture/use-cases.md`.
-2. In task 3, add the same input to `docs/architecture/api-outline.md`.
+1. Milestone 2 task 2: SQLite, Alembic migration for `photo_sources`, its repository, and Ubuntu volume identification (`VolumeProbe`).
+2. In task 3, add the confirmation input to `docs/architecture/api-outline.md`.
