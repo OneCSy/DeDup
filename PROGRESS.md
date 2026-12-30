@@ -10,6 +10,7 @@ Milestone 0 (design). No application code yet.
 - Updated `CLAUDE.md` with the repository and context cycle rules.
 - Added `photo_manager_project_instructions.md` (a reconstruction, needs user review).
 - Drafted `docs/architecture/use-cases.md` (awaiting approval).
+- Decided formats: `docs/decisions/0001-supported-formats.md`.
 
 ## Machine
 - Ubuntu 26.10, Python 3.14.8
@@ -34,10 +35,9 @@ Read-only mounting not yet verified. Check:
    `find /run/media/vamsi-sai/Expansion /mnt/adata-ro -type f 2>/dev/null | sed -n 's/.*\.\([^./]*\)$/\1/p' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -30`
 
 ## Open design questions
-1. Formats: JPEG and PNG only, or also HEIC and RAW?
-2. Is one Photo per distinct content acceptable?
-3. Is pausing a scan in the MVP?
-4. Are videos out of scope? `README.md` (name DeDupe) includes videos, cloud storage and reclaiming space, which conflicts with the current design.
+1. Is one Photo per distinct content acceptable?
+2. Is pausing a scan in the MVP?
+3. `README.md` (name DeDupe) includes cloud storage and reclaiming space. Are both out of the MVP?
 
 ## Next
 1. Rest of Milestone 0: API outline, decision records, safety considerations.

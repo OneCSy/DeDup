@@ -43,4 +43,4 @@ RunScan marks unseen files `missing` only when it finishes (`completed` or `comp
 
 ## Not in the MVP
 
-Deleting or moving files, removing a source, videos (pending your answer) and cloud storage.
+Deleting or moving files, removing a source, videos (later) and cloud storage.

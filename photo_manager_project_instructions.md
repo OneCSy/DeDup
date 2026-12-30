@@ -19,6 +19,8 @@ A local-first web app that finds duplicate photos across external hard drives an
 - Record review decisions, including a preferred copy and "not duplicates".
 - Show potential space savings.
 
+Formats: JPEG, PNG, HEIC and RAW. Video comes later.
+
 ## 4. Safety requirements
 - Never delete, move, rename or modify source photos.
 - A decision is never permission to delete.
@@ -42,8 +44,6 @@ See `docs/architecture/domain-and-database-design.md` (approved). Don't build th
 - **Later milestones:** not yet defined here.
 
 ## 8. Open questions
-1. JPEG and PNG only, or also HEIC and RAW?
-2. Is one Photo per distinct content acceptable?
-3. Is pausing a scan in the MVP?
-4. Are videos in scope?
-5. `README.md` calls the project DeDupe and mentions videos, cloud storage, quality comparison and reclaiming space. Which of these apply? Reclaiming space by deleting files would conflict with section 4.
+1. Is one Photo per distinct content acceptable?
+2. Is pausing a scan in the MVP?
+3. `README.md` calls the project DeDupe and mentions cloud storage, quality comparison and reclaiming space. Which of these apply? Reclaiming space by deleting files would conflict with section 4.
