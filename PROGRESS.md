@@ -6,8 +6,10 @@ Milestone 0 (design). No application code yet.
 
 ## Done
 - Read the project specification.
-- Drafted `docs/architecture/domain-and-database-design.md` (spec section 19). **Approved by the user.**
+- Drafted `docs/architecture/domain-and-database-design.md`. **Approved by the user.**
 - Updated `CLAUDE.md` with the repository and context cycle rules.
+- Added `photo_manager_project_instructions.md` (a reconstruction, needs user review).
+- Drafted `docs/architecture/use-cases.md` (awaiting approval).
 
 ## Machine
 - Ubuntu 26.10, Python 3.14.8
@@ -24,10 +26,11 @@ Read-only mounting not yet verified. Check:
 `findmnt -no TARGET,OPTIONS <mount>` (options should start with `ro`).
 
 ## Waiting on
-1. Version check output after installing tools.
-2. Read-only check output for both drives.
-3. `photo_manager_project_instructions.md` added to the repo.
-4. File type counts:
+1. Approval of the use cases.
+2. Review of the reconstructed specification.
+3. Version check output after installing tools.
+4. Read-only check output for both drives.
+5. File type counts:
    `find /run/media/vamsi-sai/Expansion /mnt/adata-ro -type f 2>/dev/null | sed -n 's/.*\.\([^./]*\)$/\1/p' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -30`
 
 ## Open design questions
@@ -37,6 +40,5 @@ Read-only mounting not yet verified. Check:
 4. Are videos out of scope? `README.md` (name DeDupe) includes videos, cloud storage and reclaiming space, which conflicts with the current design.
 
 ## Next
-1. Design approved (done).
-2. Rest of Milestone 0: use cases, API outline, decision records, safety considerations.
-3. Milestone 1: project folders and a first health check.
+1. Rest of Milestone 0: API outline, decision records, safety considerations.
+2. Milestone 1: project folders and a first health check.
