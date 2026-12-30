@@ -11,13 +11,13 @@ Milestone 0 (design). No application code yet.
 - Added `photo_manager_project_instructions.md` (a reconstruction, needs user review).
 - Drafted `docs/architecture/use-cases.md`. **Approved by the user.**
 - Drafted `docs/architecture/api-outline.md`. **Approved by the user.**
+- Drafted `docs/architecture/safety-considerations.md` (awaiting approval).
 - Decided previews: `docs/decisions/0002-temporary-previews.md`.
 - Decided formats: `docs/decisions/0001-supported-formats.md`.
 
 ## Machine
 - Ubuntu 26.10, Python 3.14.8
-- git and node were not installed. Install command given, result not yet confirmed:
-  `sudo apt install git nodejs npm python3-venv`
+- git 2.55.0, Node 24.19.0, npm 11.16.0 (confirmed by the user).
 
 ## Drives (TO CHANGE: user will say later which hard disks the app will use; do not rely on this table)
 | Label | Format | UUID | Mount |
@@ -30,7 +30,7 @@ Read-only mounting not yet verified. Check:
 
 ## Waiting on
 1. Review of the reconstructed specification.
-2. Version check output after installing tools.
+2. Approval of the safety considerations.
 3. Read-only check output for both drives.
 4. File type counts:
    `find /run/media/vamsi-sai/Expansion /mnt/adata-ro -type f 2>/dev/null | sed -n 's/.*\.\([^./]*\)$/\1/p' | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -30`
@@ -39,5 +39,5 @@ Read-only mounting not yet verified. Check:
 1. Is one Photo per distinct content acceptable?
 
 ## Next
-1. Rest of Milestone 0: decision records, safety considerations.
+1. Approve the safety considerations to close Milestone 0.
 2. Milestone 1: project folders and a first health check.
