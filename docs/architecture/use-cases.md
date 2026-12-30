@@ -1,6 +1,6 @@
 # Photo Manager: Use Cases
 
-Status: **draft, awaiting approval**. Builds on `domain-and-database-design.md`.
+Status: **approved**. Builds on `domain-and-database-design.md`.
 
 One user. No use case writes to a source.
 
