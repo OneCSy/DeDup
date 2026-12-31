@@ -1,6 +1,6 @@
 # 0007: Empty folder at a source path
 
-Date: 2026-12-30. Proposed, awaiting the user's approval.
+Date: 2026-12-30. Approved 2026-12-31.
 
 **Decision:** If another volume's folder at a source's path is empty, and the source's volume is not found elsewhere, the source is `unavailable`, not `identity_mismatch`.
 
