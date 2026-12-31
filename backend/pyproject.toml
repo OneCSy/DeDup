@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "photo-manager"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["fastapi", "uvicorn"]
+dependencies = ["alembic", "fastapi", "sqlalchemy>=2", "uvicorn"]
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx"]
